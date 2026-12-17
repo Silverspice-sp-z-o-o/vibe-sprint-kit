@@ -7,6 +7,16 @@ loop with a test environment, small reviewable changes and controlled releases.
 Claude talks to you in your language. The skills are written in English, but you can work in Polish, German, Spanish or
 anything else. Polish trigger phrases ("zaczynamy sesję", "checkpoint", "koniec sesji") work out of the box.
 
+## Who it is for
+
+**Good fit:** one person building their own app with a user interface in Claude Code, with a test environment
+(or willing to set one up) next to production. The kit adds ceremony on purpose: every change is checked on test
+before it ships.
+
+**Poor fit:** teams with their own review and release process, libraries, and small scripts. One marker registry per
+project and a "To check" list after every change are more overhead than help there. `code-rules` still works on its
+own in any project.
+
 ## What's inside
 
 | Skill | What it does | Say |
@@ -37,10 +47,31 @@ sprint-start ──► work on TEST ──► checkpoint ──► … ──►
    your approval before touching code.
 3. **Work on test.** Each finished change is deployed to the test environment right away, outlined with a 1px
    marker, and listed in a numbered "To check" list (action → expected result). You answer "ok" or give feedback.
-4. **Checkpoint.** Everything "ok" becomes `prod-go`. Claude commits locally and keeps going with the plan.
-5. **End of session.** Only when you say so. `prod-go` changes go to production, markers disappear for them,
-   `prod-nogo` changes stay on test (red outline) for the next session. Anything deployed to production is always
-   committed and pushed.
+4. **Checkpoint.** Everything "ok" becomes `prod-go`, including hidden changes (logic, formulas, APIs): each has its
+   own "To check" item with a way to verify it. Claude commits locally and keeps going with the plan.
+5. **End of session.** Only when you say so. Claude shows the release plan and a production preview link (test with
+   only the approved changes switched on), then waits for your "yes". `prod-go` changes go to production, markers
+   disappear for them, `prod-nogo` changes stay on test (red outline) for the next session. Anything deployed to
+   production is committed and pushed (unless your contract says "push: no"). If the post-deploy check fails, Claude
+   stops and proposes a way back: switching the element off, or redeploying the previous release.
+
+### Example session
+
+```
+you     let's start a session
+Claude  (reads SPRINT.md, shows the backlog table) What is the goal of this sprint?
+you     #12 date filter on the order list
+Claude  (plan in docs/plans/, you approve, Claude codes and deploys to test)
+        **1.** Orders → pick a date range → only orders from that range are listed
+        **2.** #12b hidden: range end is inclusive → an order from the last day is listed
+you     1 ok, 2 ok
+Claude  checkpoint: #12 go, #12b go (local commit)
+you     end session
+Claude  Release plan: 2 in, 0 rolled back. Preview: https://test.example.com/?as-production
+        Release this? (yes / no)
+you     yes
+Claude  (gates, build, commit, tag, push, deploy, verification, summary and backlog table)
+```
 
 ### Markers (go / no-go)
 
@@ -56,6 +87,10 @@ working features you approved. If your project has no UI, statuses live only in 
 | up to 100 | OK | work normally |
 | 101–149 | ALARM | plan a split before adding more |
 | 150+ | BLOCK | the file may not grow; split first |
+
+**Why the limit.** Long files are the main source of code drift: in a long file the model loses context, repeats
+mistakes and makes edits you cannot predict. 100 lines is where you start planning a split; 150 is a hard line. The
+numbers are fixed on purpose: a limit you can raise whenever it gets in the way stops preventing drift.
 
 Plus: one responsibility per file, logic separate from presentation, reuse what already exists (filter, drag and drop,
 tooltip…) instead of writing a second version, every user-facing text as an i18n key, every color, spacing, font size,
@@ -99,9 +134,11 @@ service), or you can consciously skip it.
 
 - One goal per sprint. Small, checkable steps beat big ones.
 - Say "ok" only after you clicked through the test environment. "ok" means ship it at the next release.
-- Releases happen only on your explicit command. Asking "is it on production?" is not a release command.
-- Mockups: for apps with UI, the release step keeps a pure-HTML mockup of every screen in the repo (generated with
-  Playwright), useful for design tools and reviews.
+- Releases happen only on your explicit command, and Claude asks once more before shipping. Asking "is it on
+  production?" or "make a build" is not a release command.
+- Mockups (optional): add a **Mockup** section to `SPRINT.md` and the release step keeps a pure-HTML mockup of every
+  screen in the repo (generated with Playwright), useful for design tools and reviews. Say "set up the mockup" and
+  Claude builds the generator for you.
 
 ## License
 

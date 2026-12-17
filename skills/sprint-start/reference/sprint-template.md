@@ -40,6 +40,7 @@ Release · Git · Wrap-up · Rules
 - Registry: `<path>/markers.json` · feature switch: `<file / function>` · outline: `<helper>` · panel: `<component>`
 - Deploy registry to test (exact): `<command>` → verification: `<command / result>`
 - Production reads the registry from: `<path in artifact>`
+- Production preview on test: `<address with ?as-production>` | not yet
 - or: none (<reason>, <date>)
 
 ## Quality gates
@@ -53,14 +54,15 @@ Release · Git · Wrap-up · Rules
 - No build | command (exact), requirements (e.g. free RAM), verification, where to copy the artifact
 
 ## Mockup
-- [App with an interface: command generating the current HTML mockup and the output path (input for Claude Design); run at every end of session. No interface: `none (reason)`.]
+- [Optional. Command generating the current HTML mockup and the output path (input for design tools); with this section the mockup is regenerated at every end of session. Without it: no mockup.]
 
 ## Release
 - Release notes: none | where, character limit, style · Deployment at end of session: none | command (exact)
+- Rollback (exact): `<command deploying the previous release, e.g. by tag>` | none (reason)
 - Code freeze after a successful build: yes | not applicable
 
 ## Git
-- Branch: `<main | feature branches>` · Commit: language, format, footer · Checkpoint: local commit without tag or push · End of session: commit + push always (every deployment to production, also outside end of session, pushed immediately), tag yes | no
+- Branch: `<main | feature branches>` · Commit: language, format, footer · Checkpoint: local commit without tag or push · End of session: commit + push: yes (default; every deployment to production, also outside end of session, pushed immediately) | no (production code stays only in local git — not recommended), tag yes | no
 - Pitfalls: (e.g. network or synced drive — `git diff --cached --stat` before committing)
 
 ## Wrap-up

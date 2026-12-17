@@ -1,6 +1,6 @@
 {
   "name": "vibe-sprint-kit",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Sprint workflow for vibe coding with Claude Code: start session, work on a test environment with go/no-go markers, checkpoints, end-of-session release — plus code-rules (small files, atomic design, reuse, no hardcoded texts or colors).",
   "author": {
     "name": "Andrzej Górecki, Silverspice sp. z o.o.",

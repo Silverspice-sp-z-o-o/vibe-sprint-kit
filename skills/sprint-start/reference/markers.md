@@ -58,15 +58,24 @@ working changes and only the list of codes of enabled elements (status `prod`), 
   `prod-go` / `prod-nogo` statuses (grep the bundle).
 
 ## Feature switch in code
-`enabled(code)` = test environment → always `true`; production → `status == "prod"`.
+`enabled(code)` = test environment → always `true`, except in production preview (below); production →
+`status == "prod"`.
 - New element: entirely behind the switch. Change to an existing one: old and new path side by side, chosen by the
   switch.
 - The switch stays in the code after `prod` too, because it allows later withdrawal. Remove switches only on the
   user's explicit command ("clean up markers"); an element without a switch can only be withdrawn by reverting code.
+  The end-of-session wrap-up lists switches older than three releases as cleanup candidates.
 - Production reads its own copy of the registry from the last end of session; test has its own, refreshed at every
   checkpoint.
 - Cannot be switched off: schema migrations, data changes, external effects. Such an entry has the note "without
   switch" in `description`; withdrawing it requires consent and a separate reverting change.
+
+## Production preview (test only)
+Test normally switches everything on, so nobody sees the exact combination that will ship. Preview mode on test
+(e.g. `?as-production` in the address, remembered for the browser tab) makes `enabled(code)` return `true` only for
+`prod` and for `prod-go` without `comingSoon`, everything else off. The "Changes" panel stays and shows a "Production
+preview" badge so the mode cannot be mistaken for normal test. End of session links to it before asking for the
+release "yes". Server-side switches read the same flag from a request header or cookie set by the preview.
 
 ## Outlines (test only)
 A `kind: ui` element is tagged in code with its entry code. Color from the registry: `prod-go` green, `prod-nogo` red,
@@ -97,12 +106,13 @@ sprint and the status of each change.
 - Registry: `<path>/markers.json` · feature switch: `<file / function>` · outline: `<helper>` · panel: `<component>`
 - Deploy registry to test (exact): `<command>` → verification: `<command / result>`
 - Production reads the registry from: `<path in artifact>` (packaged at end of session)
+- Production preview on test: `<address with ?as-production>` | not yet (backlog entry)
 ```
 Or `none (reason)`, e.g. a project without an interface and production. Then statuses live only in the registry, and
 end of session releases everything or nothing (asks the user).
 
 ## Rollout in a project (one question at a time)
 1. Project type and registry location (read from the repo). 2. How the code tells test from production (variable,
-build variant, path). 3. Feature switch, outline helper, panel in the view and dialog frame. 4. Command to deploy the
+build variant, path). 3. Feature switch (with production preview), outline helper, panel in the view and dialog frame. 4. Command to deploy the
 registry to test. 5. Draft section → save after approval. Elements already in production without a switch: a `prod`
 entry only when the user wants to be able to withdraw them (then we add the switch during the sprint).

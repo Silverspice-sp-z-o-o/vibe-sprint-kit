@@ -108,18 +108,19 @@ in the header).
    confirms; number them so the numbers do not change between replies.
 5. Commit only at a checkpoint (local), production only at end of session. "Checkpoint" → `sprint-checkpoint`
    (go/nogo statuses + commit); "end of session" / `/end-session` → `end-session` (release, tag, push).
-   **Production = commit + push immediately (strict):** every deployment to production, in `end-session`
-   and outside it (e.g. an urgent fix on the user's explicit command), ends in the same turn with a commit and push
-   to the remote, before you report "done". Code running in production never lives only in local git. A contract
-   with "push: no" or a repo without a remote → report it to the user and propose a contract fix. Test is not
+   **Production = commit + push immediately:** every deployment to production, in `end-session`
+   and outside it (e.g. an urgent fix on the user's explicit command), ends in the same turn with a commit and, when
+   the contract says "push: yes" (the default), a push, before you report "done". The contract decides: "push: no"
+   → no push, and the report warns that production code lives only in local git and proposes a contract fix; a repo
+   without a remote → the same warning. Test is not
    production: deploying to test does not require a push.
 6. The contract's test data rules (e.g. shared database → additive changes only) are strict; a change the test
    environment cannot safely accept waits for end of session and the user's consent.
 7. **"ok" = GO:** "ok" on a "To check" list item means `prod-go` for the element it concerns. An element gets
    `prod-go` when all its items have "ok"; feedback or "ok, but…" → it stays `prod-nogo` and returns to the list after
    the fix. Write the status to the registry immediately and deploy it with the next deploy to test.
-   Hidden changes (`hidden`) are marked `prod-go` by the checkpoint on its own, without "ok", unless the user
-   explicitly gives them nogo or feedback.
+   Hidden changes (`hidden`) too: `prod-go` only after "ok" on their own item. Logic that reaches production
+   unchecked is the costliest kind of mistake.
 8. `prod-nogo` does not disappear from test: it carries over to following sessions with a red outline until a
    checkpoint gives `prod-go`.
    **"Coming soon" teasers only on test:** anything that announces a non-working feature (tile, view, tab, card,

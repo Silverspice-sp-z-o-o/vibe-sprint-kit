@@ -20,7 +20,7 @@ environment**, **Git**). Run commands from the contract exactly.
 ## Checklist — copy into your reply and tick off
 ```
 - [ ] 1. Contract read; everything from the session is already on test
-- [ ] 2. List of items with proposed status (hidden = GO automatically) → user decision
+- [ ] 2. List of items with proposed status (hidden too: GO only with "ok") → user decision
 - [ ] 3. Registry saved and deployed to test; backlog entries fully prod-go moved to "To release"
 - [ ] 4. Local commit (no tag, no push)
 - [ ] 5. Short summary + full backlog table
@@ -40,9 +40,10 @@ without an entry (add them: `kind` `ui` or `hidden`, `description` for hidden on
 
 Proposal: item confirmed by the user from the "To check" list → `prod-go` (the "ok" = GO rule from
 `../sprint-start/SKILL.md`, rule 7: such items already have `prod-go` in the registry and need no repeat approval);
-unconfirmed, with remarks, or new → `prod-nogo`. **Invisible changes (`kind: hidden`) → `prod-go` automatically** (they
-cannot be viewed on test, so they do not wait for "ok"), unless the user explicitly marked them nogo or reported a
-remark about them; the same applies to `hidden` from earlier sessions. Other `prod-nogo` entries from earlier sessions
+unconfirmed, with remarks, or new → `prod-nogo`. **Invisible changes (`kind: hidden`) follow the same rule:** `prod-go`
+only when their own "To check" item (how to check it, or the rule sentence to confirm) has "ok". A hidden change
+without "ok" → `prod-nogo`, and the summary names it with one question ("#42 discount from net: ok to release?"); the
+same applies to `hidden` from earlier sessions. Other `prod-nogo` entries from earlier sessions
 stay `nogo`, unless the user confirmed them in this one.
 A change "without switch" (migration, data) → separate row with a warning. Below the table, one question: "Confirm or
 change?" The user can also mark as `prod-nogo` an item already released (`prod`) — then `inProduction: true`, and end of
