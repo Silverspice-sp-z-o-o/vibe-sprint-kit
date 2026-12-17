@@ -9,5 +9,12 @@
   "homepage": "https://github.com/silverspice-pl/vibe-sprint-kit",
   "repository": "https://github.com/silverspice-pl/vibe-sprint-kit",
   "license": "MIT",
-  "keywords": ["sprint", "vibe-coding", "workflow", "code-quality", "skills"]
+  "keywords": [
+    "sprint",
+    "vibe-coding",
+    "workflow",
+    "code-quality",
+    "skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
