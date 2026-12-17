@@ -69,7 +69,7 @@ You need Claude Code, `git`, `bash` and `awk` (macOS, Linux or WSL).
 **As a plugin (recommended).** In Claude Code:
 
 ```
-/plugin marketplace add silverspice-pl/vibe-sprint-kit
+/plugin marketplace add silverspice-sp-z-o-o/vibe-sprint-kit
 /plugin install vibe-sprint-kit@vibe-sprint-kit
 ```
 
@@ -79,7 +79,7 @@ just say "let's start a session" in your project.
 **As plain skills.** Copy the four folders into your skills directory (keep them side by side, they link to each other):
 
 ```bash
-git clone https://github.com/silverspice-pl/vibe-sprint-kit.git
+git clone https://github.com/silverspice-sp-z-o-o/vibe-sprint-kit.git
 cp -r vibe-sprint-kit/skills/* ~/.claude/skills/
 ```
 
