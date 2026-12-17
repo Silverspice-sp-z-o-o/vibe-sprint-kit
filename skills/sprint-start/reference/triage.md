@@ -20,8 +20,9 @@ topically adjacent = separate entries.
 ## 4. Question dialogs — one report at a time
 Each `AskUserQuestion` call concerns exactly one report; move to the next only after saving.
 - **Dialog 1 — do we take it on?** First your own precise explanation: what it concerns, what it means, what impact
-  it has (check in the code). Options: YES · NO · OTHER. NO → entry removed, no reward. OTHER → brainstorming (skill
-  `brainstorming`), then Dialog 2.
+  it has (check in the code). Options: YES · NO · OTHER. NO → entry removed, no reward. OTHER → talk it through first: a
+  `brainstorming` skill if one is installed (e.g. from the superpowers plugin), otherwise a short dialog — 2–3 questions
+  about the goal and scope, then a proposal in one sentence for the user to accept — then Dialog 2.
 - **Dialog 2 — classification** (two questions at once, about the same report): severity per the contract's
   definition (with my assessment and justification) and weight (with my assessment).
 

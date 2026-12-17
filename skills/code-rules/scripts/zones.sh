@@ -7,7 +7,8 @@ ALARM=100; CEILING=150
 if [ "$#" -eq 0 ]; then
   ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "Give files or run inside a git repo." >&2; exit 2; }
   cd "$ROOT" || exit 2
-  LIST=$({ git diff --name-only HEAD 2>/dev/null || git diff --name-only; git ls-files --others --exclude-standard; } \
+  G=(git -c core.quotepath=false)   # non-ASCII names (e.g. zamówienia.js) as-is, not "\303\263"
+  LIST=$({ "${G[@]}" diff --name-only HEAD 2>/dev/null || "${G[@]}" diff --name-only; "${G[@]}" ls-files --others --exclude-standard; } \
     | sort -u | grep -Ev '(^|/)(node_modules|vendor|dist|build)/|\.min\.|\.map$|[-.]lock(\.json|\.ya?ml)?$')
 else
   LIST=$(printf '%s\n' "$@")
@@ -18,6 +19,7 @@ while IFS= read -r f; do
   [ -n "$f" ] || continue
   [ -f "$f" ] || { printf '%-5s %5s  %s\n' MISS - "$f"; continue; }
   [ -s "$f" ] && ! grep -Iq . "$f" && continue          # skip binary files
+  case "$f" in *.svg|*.SVG) continue;; esac              # graphics, not code
   case "$f" in *.md|*.markdown) printf '%-5s %5s  %s\n' DOC - "$f   <- document: outside the zones (split by role)"; continue;; esac
   n=$(awk 'END{print NR}' "$f"); note=""
   if   [ "$n" -ge "$CEILING" ]; then s=BLOCK; bl=$((bl+1)); note="   <- block: split first, only then new code"
