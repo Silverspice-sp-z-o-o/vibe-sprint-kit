@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vibe-sprint-kit",
+  "description": "Vibe Sprint Kit: a sprint workflow and coding rules for Claude Code.",
+  "owner": {
+    "name": "Andrzej Górecki, Silverspice sp. z o.o.",
+    "url": "https://silverspice.pl"
+  },
+  "plugins": [
+    {
+      "name": "vibe-sprint-kit",
+      "description": "Sprint workflow (start, checkpoint, end-session) with test environment, go/no-go markers and code-rules.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
