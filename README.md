@@ -1,7 +1,6 @@
 # Vibe Sprint Kit
 
-A sprint workflow, coding rules and a session orchestrator for [Claude Code](https://claude.com/claude-code),
-packaged as one plugin.
+A sprint workflow and coding rules for [Claude Code](https://claude.com/claude-code), packaged as one plugin.
 Built for vibe coding: you describe what you want, Claude writes the code, and the kit keeps the work in a predictable
 loop with a test environment, small reviewable changes and controlled releases.
 
@@ -26,11 +25,9 @@ own in any project.
 | `sprint-start` | Starts a work session: reads the project contract `SPRINT.md` (creates it with you if missing), sets up the test environment and go/no-go markers, triages new reports, shows the full backlog and agrees on one sprint goal and a written plan. | "let's start a session", "start sprint" |
 | `sprint-checkpoint` | Marks each finished change as `prod-go` or `prod-nogo` in the marker registry, uploads the registry to the test environment and makes a local commit. Use it as often as you like. | "checkpoint", "save state" |
 | `end-session` | The only production release: ships `prod-go` changes, pulls `prod-nogo` ones back, bumps the version, runs quality gates, builds, updates docs and changelog, commits, tags, pushes and deploys. | "end session", "/end-session" |
-| `orchestrator` | One coordinator session that runs all the others: starts a session per project with a brief, routes your commands, relays their reports, keeps a registry and your standing rules. Works with typed commands or by voice from your phone through an optional file bridge. Never does the work itself. | "you are the coordinator", "hand this to the shop session" |
 
 The skills reference each other: `sprint-start` makes `code-rules` mandatory for every code change, and the
-checkpoint and release steps reuse its length audit. `code-rules` also works on its own. `orchestrator` starts work
-sessions that use the sprint skills.
+checkpoint and release steps reuse its length audit. `code-rules` also works on its own.
 
 ## How a session works
 
@@ -83,15 +80,6 @@ environment you see a green (go) or red (no-go) outline around each changed elem
 panel listing all unreleased changes. Production never gets the outlines, the panel or the change names: only the
 working features you approved. If your project has no UI, statuses live only in the registry.
 
-## Orchestrator: many sessions, one place, also by voice
-
-<p align="center"><img src="skills/orchestrator/assets/orchestrator-flow.svg" alt="Orchestrator flow" width="100%"></p>
-
-You talk to one coordinator session. It starts a Claude Code session for each project, gives it a brief (your words,
-the skills to use, hard limits), and relays every report back to you without being asked. With a small file bridge you
-can do it by voice from the Claude app on your phone, even though Claude Code itself has no voice mode. Who it is for,
-how it works and the voice contract: [skills/orchestrator/README.md](skills/orchestrator/README.md).
-
 ### code-rules in one minute
 
 | Lines in a file | Zone | What happens |
@@ -123,7 +111,7 @@ You need Claude Code, `git`, `bash` and `awk` (macOS, Linux or WSL).
 Restart Claude Code. Skills show up as `vibe-sprint-kit:sprint-start` and so on, but you don't need to type names:
 just say "let's start a session" in your project.
 
-**As plain skills.** Copy the five folders into your skills directory (keep them side by side, they link to each other):
+**As plain skills.** Copy the four folders into your skills directory (keep them side by side, they link to each other):
 
 ```bash
 git clone https://github.com/silverspice-sp-z-o-o/vibe-sprint-kit.git
